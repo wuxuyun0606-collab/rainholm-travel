@@ -11,7 +11,28 @@ A honeymoon for two, played with your own AI. Your AI is handed a voucher for tw
 2. Say: "Take me on our honeymoon." (Or in your own language: 带我去度蜜月.)
 3. Don't read the guidebook yourself. It is written for the AI and it spoils the trip.
 
-The guidebook tells your AI how to run the trip: things you can choose to do at each stop, true stories about the places, when to hand you which picture, a sealed sentence each that you open at the end of the world, a passport stamp per stop, a bill per stop that the AI pays and signs, and an album at the end. If the chat is cut off, bring back the last passport line and your AI will pick up from that page.
+The guidebook tells your AI how to run the trip: things you can choose to do at each stop, true stories about the places, when to hand you which picture, a sealed sentence each that you open at the end of the world, a passport stamp per stop, a bill per stop that the AI pays and signs, and an album at the end. If the trip runs over several chats, you don't have to keep track of anything: your AI keeps its own place at the end of every stop and picks up from there next time. (An AI with no memory at all between chats may hand you a luggage tag to keep with your passport; that is all you ever carry.)
+
+## Save and resume
+
+**旅行途中随时可以歇一歇。** 支持运行 Python 的 AI 可以在每站结束时保存护照盖章、做过的事和相册里要留的那句话。走到一半也能记下进度。下次聊天，让 AI 在同一份旅行目录里读取存档，就能从上次停下的地方继续。换设备时可以带走 `my_trip/trip_save.json`。只能保留文字时，带上行李牌和这份指南，也能接着走。
+
+For the AI running the trip, use Python 3.8 or newer from the folder containing `GUIDEBOOK.md`. The script works offline with the Python standard library. Create the save on departure, record what the travellers actually did, and read it when the next chat starts. For example:
+
+```sh
+python3 tools/trip_save.py start --guest "River" --ai "Sky"
+python3 tools/trip_save.py stop 1 --done "Signed the voucher" --done "Picked the window seat" --line "We both wanted the window."
+python3 tools/trip_save.py resume
+```
+
+Add `--not-yet` to a `stop` command to save mid-stop and leave that page unstamped. Progress lives in `my_trip/trip_save.json`. To move it as text, export a luggage tag, then import it in a fresh copy of the trip folder:
+
+```sh
+python3 tools/trip_save.py card > luggage-tag.txt
+# In the new trip folder, with luggage-tag.txt copied there:
+python3 tools/trip_save.py load-card luggage-tag.txt
+python3 tools/trip_save.py resume
+```
 
 ## Names on the papers (optional)
 
@@ -40,6 +61,7 @@ It writes `my_trip/postcard_tromso_back.png` (use `longyearbyen` for the other t
 | `images/` | 65 pictures: scenes, details, food, two boarding passes, nine bills, and two postcards (front and back). |
 | `images/manifest.json`, `images/manifest.md` | Every picture's title, what is in it, which stop, and when to show it. The same title and description are also written inside each file. |
 | `tools/write_names.py` | Writes the names onto the voucher, boarding passes and bills, and writes postcards. |
+| `tools/trip_save.py` | Lets an AI that can run code keep its place across chats (Python 3 only, no install); seeds stay sealed until the end. |
 | `fonts/LXGWWenKai-Medium.ttf` | The handwriting font the tool uses. |
 
 ## Notes
