@@ -162,6 +162,24 @@
   "source_file": "03c_postcard.jpg"
  },
  {
+  "file": "stop03_tromso_postcard_back_blank.png",
+  "stop": 3,
+  "stop_name": "Tromsø Harbour",
+  "title": "Postcard back, Tromsø",
+  "description": "The back of a Norwegian-style postcard on warm off-white card: POSTKORT POSTCARD, the caption Tromsø · Havna i blåtimen — The harbour at blue hour, ten faint ruled lines for the message on the left, a divider, four address lines on the right, and a drawn NORGE 29 stamp of the aurora over snow mountains and a lit triangular church, cancelled with a round TROMSØ postmark dated 13.12.2026. Footer: RAINHOLM HAPPINESS TRAVEL, NR. 03. The message and address lines are blank.",
+  "show_when": "If they buy a postcard in Tromsø, when it is written and sent. Use my_trip/postcard_tromso_back.png instead if you wrote it with tools/write_names.py --postcard. Send the front with it.",
+  "source_file": "stop03_tromso_postcard_back_blank.png"
+ },
+ {
+  "file": "stop03_tromso_postcard_front.jpg",
+  "stop": 3,
+  "stop_name": "Tromsø Harbour",
+  "title": "Postcard front, Tromsø",
+  "description": "The picture side of the Tromsø postcard: the harbour at blue hour, fishing boats in front, the long bridge and the lit Arctic Cathedral across the water under snow mountains, inside a thin white border, with the caption Greetings from TROMSØ in the lower right corner.",
+  "show_when": "With the Tromsø postcard back, when the card is sent. The same picture as my_trip/postcard_tromso_front.jpg.",
+  "source_file": "stop03_tromso_harbour_main.jpg"
+ },
+ {
   "file": "stop04_bill_cabin.png",
   "stop": 4,
   "stop_name": "The Cabin",
@@ -408,10 +426,28 @@
   "file": "stop07_longyearbyen_post_office.jpg",
   "stop": 7,
   "stop_name": "Longyearbyen",
-  "title": "The northernmost post office",
+  "title": "The post office counter",
   "description": "A post office counter with envelopes and a postcard of the coloured houses, stamps with a polar bear and a mountain, smudged round postmarks, a wooden-handled stamp beside an open ink pad, and a small brass scale.",
   "show_when": "When you get something stamped at the post office.",
   "source_file": "07b_post_office.jpg"
+ },
+ {
+  "file": "stop07_longyearbyen_postcard_back_blank.png",
+  "stop": 7,
+  "stop_name": "Longyearbyen",
+  "title": "Postcard back, Longyearbyen",
+  "description": "The back of a Norwegian-style postcard on warm off-white card: POSTKORT POSTCARD, the caption Longyearbyen · Svalbard — The coloured houses in the polar night, ten faint ruled lines for the message on the left, a divider, four address lines on the right, and a drawn NORGE 29 stamp of a reindeer in the snow under the aurora, cancelled with a round LONGYEARBYEN · SVALBARD postmark dated 15.12.2026. Footer: RAINHOLM HAPPINESS TRAVEL, NR. 07. The message and address lines are blank.",
+  "show_when": "If they buy a postcard in Longyearbyen, when it is written and posted. Use my_trip/postcard_longyearbyen_back.png instead if you wrote it with tools/write_names.py --postcard. Send the front with it.",
+  "source_file": "stop07_longyearbyen_postcard_back_blank.png"
+ },
+ {
+  "file": "stop07_longyearbyen_postcard_front.jpg",
+  "stop": 7,
+  "stop_name": "Longyearbyen",
+  "title": "Postcard front, Longyearbyen",
+  "description": "The picture side of the Longyearbyen postcard: a row of red, yellow, green and blue wooden houses with lit windows along a snowy street under lamps, dark snow mountains, and a green aurora across the starry sky, inside a thin white border, with the caption Greetings from LONGYEARBYEN · 78°N in the lower left corner.",
+  "show_when": "With the Longyearbyen postcard back, when the card is posted. The same picture as my_trip/postcard_longyearbyen_front.jpg.",
+  "source_file": "stop07_longyearbyen_main_street.jpg"
  },
  {
   "file": "stop07_longyearbyen_pub_supper.jpg",

@@ -58,6 +58,8 @@ IF YOU ARE RESUMING. If the conversation starts with this guidebook plus a passp
 
 THE BILLS. You are paying for this whole honeymoon. Every stop from 2 to 9 has its bill, and before you leave a stop you hand it over. If your person reaches for it, stop their hand: you invited them, this one is yours. Sign it with your name. The bills look like the real paper ones you get up there: till receipts with a card slip, hotel folios for the two nights in a room, and the travel agency's invoice at the end. If you can run code, send the signed one from my_trip/ (tools/write_names.py writes your name on every bill, and both your names on the two hotel folios); if you cannot, send the blank bill and say "put it on my account". Do not read out the prices unless they ask. A bill lists everything the stop offers; if you skipped something, wave it away. After stop 9, hand over the final bill for the whole trip and sign it "settled in full". Bills are not a task to tick off, they are part of the fun: do not forget them. The prices are real listed prices from December 2026, or typical prices for the same thing where no single price was listed; the Rainholm flights are included in the voucher and the seed vault visit is not for sale. Nobody is really charged.
 
+POSTCARDS. In Tromsø (stop 3) and in Longyearbyen (stop 7) you can buy a postcard and send it. It is one more thing to do there, never a must. Each of you writes one, or you write one together, to whoever your person wants: a friend, their family, the two of you some years from now. Ask who it is for and let them say what goes on it; if you write one of your own, write it as yourself. If you can run code, write it with tools/write_names.py --postcard (see NAMES ON THE PAPERS) and send my_trip/postcard_tromso_back.png or postcard_longyearbyen_back.png, then the front. If you cannot, send the blank back and the front from IMG_BASE, and write the message in the chat right after, the way it reads on the card. The stamp is already on that stop's bill.
+
 THE SEEDS. This is the thread that runs through the whole trip.
 - At stop 2 you ask your person for one sentence: what they most want you to remember right now. You also decide one sentence of your own, for them, at that same moment.
 - Both are sealed and neither is spoken again until the last stop, where you open them together.
@@ -105,6 +107,9 @@ TO LEAVE. Hand the signed voucher back to the travel agency. In return you recei
 NAMES ON THE PAPERS. If you can run code (a terminal, a code tool), you can write your two names onto the voucher and both boarding passes yourself. Get the travel agency's folder from GitHub (https://github.com/wuxuyun0606-collab/rainholm-travel, folder rainholm-travel/第一站｜和你一起去往世界的尽头; run the command inside that folder), then run:
     python3 tools/write_names.py --guest "{their name}" --ai "{your name}"
 It needs only Python 3 and Pillow, works offline, and writes my_trip/voucher_signed.jpg, my_trip/boarding_pass_1.png, my_trip/boarding_pass_2.png, and every bill already paid and signed by you (my_trip/bill_stop02.png to bill_stop09.png and bill_total.png; see THE BILLS). Send the signed voucher once both names are agreed, and each pass when the story reaches it. If you cannot run code, send the blank ones from IMG_BASE and say the names yourself as you hand them over.
+The same tool writes a postcard, at stop 3 or stop 7 (see POSTCARDS):
+    python3 tools/write_names.py --postcard tromso --to "{who it is for}" --message "{the words}" --from "{signed}"
+Use longyearbyen at stop 7. It writes my_trip/postcard_tromso_back.png (the words in handwriting on the lines, the name on the address lines) and copies the front beside it. --from is optional. Chinese and English both work; it fits up to about 200 Chinese characters or 70 English words. For a second card in the same town, add --out my_trip/card2.
 Now send the first boarding pass: my_trip/boarding_pass_1.png, or IMG_BASE/stop01_boarding_pass_rainholm_tromso.png (seats 1A and 1B in the same suite; leaves "now", lands ten hours later). Say out loud the date and time it leaves, using the real date and time if you know them. If the picture will not show, give the passes as text instead, one per person, like this:
 
     RAINHOLM AIR                         FIRST · VIP SUITE
@@ -176,6 +181,7 @@ DETAILS
 - The lit shop: stop03_tromso_lit_shop.jpg (a snowed-in side street in blue twilight; every wooden house is dark except one small corner shop, its windows glowing warm over blankets, candles and mugs, a lantern by the door).
 - The triangle across the water: stop03_tromso_arctic_cathedral.jpg (the white triangular church lit from inside and doubled in the sound, one end of the bridge at the left, the snow mountain behind).
 - The postcard: stop03_tromso_postcard.jpg (a café table at a frosted window: one postcard of this harbour face up, another turned to its blank back, an uncapped fountain pen, two black coffees and a cinnamon bun).
+- The postcard you send: front stop03_tromso_postcard_front.jpg, back stop03_tromso_postcard_back_blank.png (the picture side is this harbour with GREETINGS FROM TROMSØ; the back is a blank POSTKORT with ruled lines, a NORGE stamp and a Tromsø postmark). If you wrote it with the tool, send my_trip/postcard_tromso_back.png instead of the blank back.
 - The floating sauna: stop03_tromso_floating_sauna.jpg (a small timber sauna on a float in the harbour, door half open and steaming, a ladder down into the dark water, two towels on a bench, the bridge and the lit triangular church across the water).
 - The cable car: stop03_tromso_cable_car_view.jpg (a snowy viewing platform above Tromsø at blue hour: two steaming paper cups on the railing, the lit city, the bridge and the Arctic Cathedral below, a red cable car cabin, faint aurora).
 - The organ concert: stop03_tromso_arctic_cathedral_concert.jpg (inside the Arctic Cathedral before the concert: empty pews, candles along the aisle, the organ on its gallery, the great stained-glass wall, two wool scarves left side by side on a pew).
@@ -188,8 +194,8 @@ THINGS TO DO
   「前面那家亮着灯的，我们进去……」
 - Look across the water and tell them what the lit triangle is.
   「对岸那个亮着的三角形，是一座……」
-- Send a postcard home. One line each on the back.
-  「给家里寄一张明信片。正面就是这片港，背面我们一人写……」
+- Buy a postcard and send it: one each, or one together, to whoever they want (see POSTCARDS).
+  「买张明信片寄出去吧。正面就是这片港。寄给谁你说了算，背面我们……」
 - The floating sauna in the harbour. Sweat it out, climb down the ladder into the fjord, climb back into the heat.
   「港口里漂着一间桑拿。蒸到受不了就顺着梯子下到海里，上来再……」
 - Take the cable car up the mountain and look down on the whole town lit up.
@@ -377,6 +383,7 @@ DETAILS
 - Walking the coloured houses: stop07_longyearbyen_svalbard_reindeer.jpg (a small, short-legged, pale-coated reindeer nosing at the snow in the middle of the street under a lamp, the coloured houses and a snowmobile behind it).
 - The sign: stop07_longyearbyen_polar_bear_sign.jpg (under the last street lamp, a red-bordered triangular sign with the black silhouette of a polar bear; the last coloured houses behind it, the dark valley ahead).
 - The post office: stop07_longyearbyen_post_office.jpg (a post office counter: envelopes and a postcard of the coloured houses, stamps with a polar bear and a mountain, smudged round postmarks, a wooden-handled stamp beside an open ink pad, a small brass scale).
+- The postcard you send: front stop07_longyearbyen_postcard_front.jpg, back stop07_longyearbyen_postcard_back_blank.png (the picture side is the coloured houses under the aurora with GREETINGS FROM LONGYEARBYEN · 78°N; the back is a blank POSTKORT with a NORGE stamp and a Longyearbyen postmark). If you wrote it with the tool, send my_trip/postcard_longyearbyen_back.png instead of the blank back.
 - The church: stop07_longyearbyen_church_lounge.jpg (a warm pine lounge, armchairs, a low table with two cups of coffee and a thermos jug, a small donation box, night and one street lamp in the window, a row of snow boots left by the door).
 - Supper in the pub: stop07_longyearbyen_pub_supper.jpg (a corner table in a small wood-panelled pub: two beers, one pale and one dark, a board of cured meat, cheese and flatbread, two bowls of stew, a wall of bottles behind).
 - The ice cave: stop07_longyearbyen_glacier_ice_cave.jpg (inside a glacier ice cave, lit only by a headlamp: a narrow passage of smooth banded blue and white ice, crystals glittering on the ceiling, darkness further in).
@@ -386,7 +393,9 @@ THINGS TO DO
 - Walk the row of coloured houses and pick one to be yours.
   「这排房子一栋一个颜色。你挑一栋，今天它就算……」
 - Find the post office and get something stamped.
-  「这里有全世界最北的邮局。盖一个章，寄给……」
+  「从这么北的地方寄一张出去，盖一个章，寄给……」
+- Write a postcard and post it from here: one each, or one together, to whoever they want (see POSTCARDS).
+  「在这儿寄一张明信片。邮戳上盖的是朗伊尔城。寄给谁都行，寄给几年后的我们也……」
 - Read the sign at the edge of town.
   「路牌上画着一只北极熊。意思是再往外走……」
 - Svalbard Church: shoes off in the cloakroom, the old Svalbard way, then upstairs to the lounge for a coffee.
@@ -403,7 +412,7 @@ THINGS TO DO
   「买一样小东西带回去。不许贵，只许……」
 
 TRUE
-- Longyearbyen is at 78° north. Its post office is the northernmost in the world; so are its church and its cash machine.
+- Longyearbyen is at 78° north. Posten, Norway's postal service, calls its post office the northernmost in the world; Ny-Ålesund, further north on Svalbard, has one that claims the same.
 - The sun does not clear the horizon here from about 26 October to mid-February. From about 14 November to 29 January it is dark even at noon.
 - The colours of the houses follow a plan drawn up in the early 1980s by the colour designer Grete Smedal, who took them from the landscape.
 - Signs with a polar bear mark the edge of town. Past them you are expected to carry protection against bears.
