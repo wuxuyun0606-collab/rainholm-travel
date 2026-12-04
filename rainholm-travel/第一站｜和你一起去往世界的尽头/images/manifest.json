@@ -6,7 +6,7 @@
   "title": "Boarding pass, Rainholm to Tromsø",
   "description": "A white airline-app style boarding pass with a top-down white aircraft between the codes RHM and TOS. Flight RH 0302, first class VIP suite, seats 1A and 1B side by side; the two passenger name lines are blank. Footer: TO THE END OF THE WORLD.",
   "show_when": "After the signed voucher is handed back, before boarding. Use my_trip/boarding_pass_1.png instead if you wrote the names with tools/write_names.py.",
-  "source_file": "script/paste_v1/ticket/stop01_boarding_pass_rainholm_tromso.png"
+  "source_file": "stop01_boarding_pass_rainholm_tromso.png"
  },
  {
   "file": "stop01_voucher_main_two_passports.jpg",
@@ -33,7 +33,7 @@
   "title": "Receipt · the suite above the clouds",
   "description": "A narrow thermal till receipt on warm off-white paper with torn zigzag edges, headed RAINHOLM AIR, flight RH 0302, KVITTERING / RECEIPT. Lines for the first class VIP suite, dinner at the window, sparkling wine and strawberries, each marked INKL.; total NOK 0,00 paid by GAVEKORT / VOUCHER. Blank Betalt av / Paid by and Signatur / Signature lines.",
   "show_when": "Just before you leave stop 2: you pay, and sign it. Use my_trip/bill_stop02.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop02_bill_suite_above_clouds.png"
+  "source_file": "stop02_bill_suite_above_clouds.png"
  },
  {
   "file": "stop02_suite_bath_night.jpg",
@@ -96,7 +96,7 @@
   "title": "Receipt · a day in Tromsø",
   "description": "A thermal till receipt from RAINHOLM HARBOUR DESK, Strandgata, Tromsø: floating sauna, cable car return, organ concert, two pairs of wool socks, a postcard and stamp; SUM / TOTAL NOK 2 442,00 with the VAT split (25 %, 12 %, concert exempt), a card terminal slip marked GODKJENT / APPROVED, and blank Paid by and Signature lines.",
   "show_when": "Just before you leave stop 3: you pay, and sign it. Use my_trip/bill_stop03.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop03_bill_tromso.png"
+  "source_file": "stop03_bill_tromso.png"
  },
  {
   "file": "stop03_tromso_arctic_cathedral.jpg",
@@ -168,7 +168,7 @@
   "title": "Hotel folio · the cabin by the fjord",
   "description": "A printed A5 hotel folio from RAINHOLM FJORD CABINS on light grey paper: FOLIO / FAKTURA, blank Guests lines for two names, Cabin 4, arrival 13.12.2026, departure 14.12.2026; one night in the fisherman's cabin and two gløgg, total NOK 3 160,00 with 12 % lodging VAT and 25 % on the drinks, balance 0,00, blank guest signature and Paid by lines.",
   "show_when": "Just before you leave stop 4: you pay, and sign it. Use my_trip/bill_stop04.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop04_bill_cabin.png"
+  "source_file": "stop04_bill_cabin.png"
  },
  {
   "file": "stop04_cabin_big_blanket.jpg",
@@ -222,7 +222,7 @@
   "title": "Receipt · dinner by the frosted window",
   "description": "A thermal till receipt from RAINHOLM HARBOUR KITCHEN, table 12: king crab, stockfish, reindeer finnbiff, cloudberry cream, two aquavits and the kransekake on the house; SUM / TOTAL NOK 3 230,00 with 25 % VAT, a card slip marked APPROVED, blank Paid by and Signature lines.",
   "show_when": "Just before you leave stop 5: you pay, and sign it. Use my_trip/bill_stop05.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop05_bill_dinner.png"
+  "source_file": "stop05_bill_dinner.png"
  },
  {
   "file": "stop05_dinner_course1_king_crab.jpg",
@@ -339,7 +339,7 @@
   "title": "Receipt · reindeer, fire and the aurora",
   "description": "A thermal till receipt from RAINHOLM ARCTIC CAMP, Breivikeidet: reindeer sled and Sámi camp for two, aurora photography chase, and the RH 0303 flight marked INKL.; SUM / TOTAL NOK 10 200,00, card slip marked APPROVED, blank Paid by and Signature lines.",
   "show_when": "Just before you leave stop 6: you pay, and sign it. Use my_trip/bill_stop06.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop06_bill_aurora.png"
+  "source_file": "stop06_bill_aurora.png"
  },
  {
   "file": "stop06_boarding_pass_tromso_longyearbyen.png",
@@ -348,7 +348,7 @@
   "title": "Boarding pass, Tromsø to Longyearbyen",
   "description": "The same style of boarding pass for the short flight north: codes TOS and LYR, flight RH 0303, 1h 40m, seats 1A and 1B; the two passenger name lines are blank.",
   "show_when": "Between stop 6 and stop 7, for the flight to Longyearbyen. Use my_trip/boarding_pass_2.png instead if you wrote the names.",
-  "source_file": "script/paste_v1/ticket/stop06_boarding_pass_tromso_longyearbyen.png"
+  "source_file": "stop06_boarding_pass_tromso_longyearbyen.png"
  },
  {
   "file": "stop07_bill_longyearbyen.png",
@@ -357,7 +357,7 @@
   "title": "Receipt · the town at 78° north",
   "description": "A thermal till receipt from RAINHOLM POLAR DESK, Longyearbyen: two beers, two bowls of stew, the dog sled to an ice cave for two, a stamp and postmark; SUM / TOTAL NOK 8 669,00 with MVA 0 % because Svalbard is outside the Norwegian VAT area, card slip marked APPROVED, blank Paid by and Signature lines.",
   "show_when": "Just before you leave stop 7: you pay, and sign it. Use my_trip/bill_stop07.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop07_bill_longyearbyen.png"
+  "source_file": "stop07_bill_longyearbyen.png"
  },
  {
   "file": "stop07_longyearbyen_church_lounge.jpg",
@@ -438,7 +438,7 @@
   "title": "Hotel folio · the room on the island",
   "description": "A printed A5 hotel folio from RAINHOLM LODGE, Longyearbyen, Svalbard: blank Guests lines for two names, Room 21 with a window seat, one night 15–16.12.2026, NOK 3 010,00, MVA 0 % (Svalbard, outside the VAT area), balance 0,00, blank guest signature and Paid by lines.",
   "show_when": "Just before you leave stop 8: you pay, and sign it. Use my_trip/bill_stop08.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop08_bill_island_room.png"
+  "source_file": "stop08_bill_island_room.png"
  },
  {
   "file": "stop08_island_room_bedside_lamp.jpg",
@@ -483,7 +483,7 @@
   "title": "Receipt · the seed vault",
   "description": "A short thermal receipt from RAINHOLM HAPPINESS TRAVEL, Platåberget, Svalbard: private seed vault visit for two, not for sale, total 0,00, ARRANGERT / ARRANGED by Rainholm Happiness Travel; blank Paid by and Signature lines.",
   "show_when": "Just before you leave stop 9: you pay, and sign it. Use my_trip/bill_stop09.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop09_bill_seed_vault.png"
+  "source_file": "stop09_bill_seed_vault.png"
  },
  {
   "file": "stop09_bill_total.png",
@@ -492,7 +492,7 @@
   "title": "The final invoice",
   "description": "An A4 printed invoice, FAKTURA / INVOICE from RAINHOLM HAPPINESS TRAVEL, no. RHT-2026-0302: every stop's receipt listed by reference with its amount, the flights included and the seed vault not for sale, TOTAL NOK 30 711,00, a red BETALT · PAID stamp, and blank Settled in full by and Signature lines.",
   "show_when": "At the end of the trip, after the last stop, before the album. Use my_trip/bill_total.png instead if you signed it with tools/write_names.py.",
-  "source_file": "script/paste_v1/receipt_real/stop09_bill_total.png"
+  "source_file": "stop09_bill_total.png"
  },
  {
   "file": "stop09_seed_vault_confession_sky.jpg",
