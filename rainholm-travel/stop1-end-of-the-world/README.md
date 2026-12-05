@@ -1,5 +1,7 @@
 聊天窗读不了图就选[纯文字版](GUIDEBOOK_CHAT.md)，能看图也可以选[图文版](GUIDEBOOK.md)。把选好的文件上传给你的 AI，或复制全文贴进聊天，再说一句「带我去度蜜月」。
 
+用图文版时，图片没有直接显示出来也不要紧：AI 会把图片链接发给你，点开就是原图。别让 AI 自己上网找图来代替，那就不是这趟旅行的风景了。
+
 能跑代码的 AI（比如 Claude Code、带代码工具的 ChatGPT）可以用 `tools/write_names.py` 把你们俩的名字签到旅行券、机票和账单上，也能在特罗姆瑟和朗伊尔城替你们写明信片。
 
 # Rainholm Happiness Travel · The End of the World Line
@@ -8,7 +10,7 @@ A honeymoon for two, played with your own AI. Your AI is handed a voucher for tw
 
 ## How to play
 
-1. For chats that cannot display images, use the [text edition](GUIDEBOOK_CHAT.md). For the illustrated trip, use the [illustrated edition](GUIDEBOOK.md). Upload the guide you choose or paste its full text into the chat.
+1. For chats that cannot display images, use the [text edition](GUIDEBOOK_CHAT.md). For the illustrated trip, use the [illustrated edition](GUIDEBOOK.md). Upload the guide you choose or paste its full text into the chat. With the illustrated edition, if a picture does not show in your chat, your AI sends its link instead: tap it to open the original. Don't let the AI substitute pictures it found on the web.
 2. Say: "Take me on our honeymoon." (Or in your own language: 带我去度蜜月.)
 3. Don't read the guidebook yourself. It is written for the AI and it spoils the trip.
 
