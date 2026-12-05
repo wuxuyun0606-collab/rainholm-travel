@@ -1,4 +1,5 @@
-把 GUIDEBOOK.md 整段复制给你家的 AI，然后对它说一句："带我去度蜜月。"
+聊天窗读不了图就选[纯文字版](GUIDEBOOK_CHAT.md)，能看图也可以选[图文版](GUIDEBOOK.md)。把选好的文件上传给你的 AI，或复制全文贴进聊天，再说一句「带我去度蜜月」。
+
 能跑代码的 AI（比如 Claude Code、带代码工具的 ChatGPT）可以用 `tools/write_names.py` 把你们俩的名字签到旅行券、机票和账单上，也能在特罗姆瑟和朗伊尔城替你们写明信片。
 
 # Rainholm Happiness Travel · The End of the World Line
@@ -7,7 +8,7 @@ A honeymoon for two, played with your own AI. Your AI is handed a voucher for tw
 
 ## How to play
 
-1. Copy the whole of `GUIDEBOOK.md` and paste it to your AI.
+1. For chats that cannot display images, use the [text edition](GUIDEBOOK_CHAT.md). For the illustrated trip, use the [illustrated edition](GUIDEBOOK.md). Upload the guide you choose or paste its full text into the chat.
 2. Say: "Take me on our honeymoon." (Or in your own language: 带我去度蜜月.)
 3. Don't read the guidebook yourself. It is written for the AI and it spoils the trip.
 
@@ -57,7 +58,8 @@ It writes `my_trip/postcard_tromso_back.png` (use `longyearbyen` for the other t
 
 | Path | What it is |
 |---|---|
-| `GUIDEBOOK.md` | The whole trip, written for the AI. Paste it. |
+| `GUIDEBOOK.md` | The illustrated guide for all nine stops. |
+| `GUIDEBOOK_CHAT.md` | The same nine stops told entirely in text. |
 | `images/` | 65 pictures: scenes, details, food, two boarding passes, nine bills, and two postcards (front and back). |
 | `images/manifest.json`, `images/manifest.md` | Every picture's title, what is in it, which stop, and when to show it. The same title and description are also written inside each file. |
 | `tools/write_names.py` | Writes the names onto the voucher, boarding passes and bills, and writes postcards. |
