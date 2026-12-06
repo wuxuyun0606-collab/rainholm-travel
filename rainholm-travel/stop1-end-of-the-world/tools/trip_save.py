@@ -4,7 +4,7 @@
 For the AI running the honeymoon. Python 3.8 or newer, standard library only, no internet.
 The save is one JSON file, ./my_trip/trip_save.json (change with --file).
 
-    python3 tools/trip_save.py start --guest "Their name" --ai "Your name"        once, at stop 1
+    python3 tools/trip_save.py start --guest "Their name" --ai "Your name"        once, at stop 1 (--date YYYY-MM-DD: departure, default today)
     python3 tools/trip_save.py stop 1 --done "signed the voucher" --done "guessed north" --line "what really happened"
     python3 tools/trip_save.py set --luggage "the thing you packed"                kept backwards until --luggage-out
     python3 tools/trip_save.py set --seed-guest "their sentence" --seed-ai "yours" stop 2, kept only backwards
@@ -19,12 +19,13 @@ COMMANDS
   start      Create the save. Refuses to overwrite an existing one unless --force.
   stop N     Stamp stop N: what you did there (--done, repeat it), its album line (--line: what really
              happened between you, not the place), a free --note. Stops 2-9 also mark their bill paid
-             (--bill-unpaid if not); stop 9 also settles the final bill. --not-yet records what was done
-             so far without stamping, for a chat that may end mid-stop. Running it again for the same stop
-             adds to it.
+             (--bill-unpaid if not); stop 9 also settles the final bill. stop 9 is refused while the seeds
+             are still sealed: run unseal first. --not-yet records what was done so far without stamping,
+             for a chat that may end mid-stop. Running it again for the same stop adds to it.
   set        Everything else, as it happens: --luggage / --luggage-out, --promise / --promise-kept,
              --seed-guest / --seed-ai, --next-year-guest / --next-year-ai, --confession / --answer,
-             --postcard "to|text" (with --town at another stop), --guest / --ai / --lang to fix names.
+             --postcard "to|text" (with --town at another stop), --guest / --ai / --lang to fix names,
+             --date YYYY-MM-DD to fix the departure date.
   resume     The resume card, for your eyes: where you are, what happened, what is still sealed.
   card       The same as one text block, the 行李牌 (luggage tag), for keeping in your own memory or
              notes. It reads as a travel-agency tag, not a form: seeds and the luggage item stay
@@ -174,6 +175,21 @@ def clean(s, lang, item=False):
     return s
 
 
+def parse_date(s):
+    """argparse type for --date: a real calendar date written YYYY-MM-DD."""
+    s = (s or "").strip()
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+            raise ValueError
+        return datetime.datetime.strptime(s, "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"must be a real date written YYYY-MM-DD, e.g. 2026-12-12 (got {s!r})")
+
+
+def departure(d):
+    return d.get("departure") or d["created"][:10]
+
+
 def seal_chars(forward):
     return forward if len(forward) <= 2 else forward[0] + "…" + forward[-1]
 
@@ -192,10 +208,10 @@ def save_path(args):
     return Path(getattr(args, "file", None) or DEFAULT_FILE)
 
 
-def new_save(guest, ai, lang):
+def new_save(guest, ai, lang, date=None):
     t = now()
     return {"format": FORMAT, "version": VERSION, "guest": guest, "ai": ai, "lang": lang,
-            "created": t, "updated": t, "current_stop": 1, "stops": {},
+            "created": t, "updated": t, "departure": date or t[:10], "current_stop": 1, "stops": {},
             "luggage": None, "promise": None, "promise_kept": False,
             "seeds": {}, "next_year": {}, "bills_paid": [], "final_bill": False,
             "postcards": [], "confession": None, "answer": None}
@@ -217,6 +233,8 @@ def load(path):
         die(f"{path} is not a Rainholm trip save.")
     base = new_save(d.get("guest", ""), d.get("ai", ""), d.get("lang", "zh"))
     base.update(d)
+    if not d.get("departure"):          # saves made before --date existed
+        base["departure"] = base["created"][:10]
     return base
 
 
@@ -294,9 +312,9 @@ def cmd_start(args):
     guest, ai = one_line(args.guest), one_line(args.ai)
     if not guest or not ai:
         die("--guest and --ai cannot be empty")
-    d = new_save(guest, ai, args.lang)
+    d = new_save(guest, ai, args.lang, args.date)
     write(path, d)
-    print(f"saved {path}: {guest} ＆ {ai}, page ①")
+    print(f"saved {path}: {guest} ＆ {ai}, departure {d['departure']}, page ①")
 
 
 def cmd_stop(args):
@@ -305,6 +323,10 @@ def cmd_stop(args):
         die("the stops are 1 to 9")
     path = save_path(args)
     d = load(path)
+    if n == 9 and not args.not_yet and d["seeds"] and not all(v.get("opened") for v in d["seeds"].values()):
+        die("stop 9 not stamped: the seeds are still sealed. Open them with them first:\n"
+            "    python3 tools/trip_save.py unseal\n"
+            "then run this stop 9 again. (--not-yet saves what you have so far without stamping.)")
     cur = current_stop(d)
     if n > cur:
         warn(f"stop {n} saved before stop {cur}; the trip normally goes in order.")
@@ -348,8 +370,6 @@ def cmd_stop(args):
         if n == 8 and d["promise"] and not d["promise_kept"]:
             warn("stop 8: the promise is checked here: set --promise-kept yes once it is kept.")
         if n == 9:
-            if d["seeds"] and not all(v.get("opened") for v in d["seeds"].values()):
-                warn("stop 9: the seeds are still sealed (unseal).")
             if not d["confession"]:
                 warn("stop 9: save the one sentence from the confession and their answer: set --confession \"...\" --answer \"...\"")
 
@@ -364,6 +384,8 @@ def cmd_set(args):
         d["ai"] = one_line(args.ai); changed.append("ai")
     if args.lang:
         d["lang"] = args.lang; changed.append("lang")
+    if args.date:
+        d["departure"] = args.date; changed.append("departure " + args.date)
     if args.luggage is not None:
         text = one_line(args.luggage)
         if not text:
@@ -428,7 +450,7 @@ def cmd_resume(args):
     cur = current_stop(d)
     out = []
     out.append(f"{L['r_head']}   [{path} · {d['updated']}]")
-    out.append(f"{L['travellers']}：{d['guest']} ＆ {d['ai']}    lang: {lang}    {L['date']}：{d['created'][:10]}")
+    out.append(f"{L['travellers']}：{d['guest']} ＆ {d['ai']}    lang: {lang}    {L['date']}：{departure(d)}")
     if cur <= 9:
         zh, en = STOPS[cur]
         out.append(f"{L['r_now']}：{L['r_page'].format(c=CIRCLED[cur - 1])} · {zh} / {en}")
@@ -510,7 +532,7 @@ def render_card(d):
     cur = current_stop(d)
     out = [L["card_head"], L["card_sub"]]
     out.append(f"{L['travellers']}{kv}{d['guest']} ＆ {d['ai']}")
-    out.append(f"{L['date']}{kv}{d['created'][:10]}")
+    out.append(f"{L['date']}{kv}{departure(d)}")
     nxt = f"{sep}{L['next']}{kv}{CIRCLED[cur - 1]}" if cur <= 9 else ""
     out.append(f"{L['stamped']}{kv}{stamps(d) or L['none']}{nxt}")
     for n in range(1, 10):
@@ -633,7 +655,10 @@ def parse_card(text):
             if len(names) == 2:
                 d["guest"], d["ai"] = names[0].strip(), names[1].strip()
         elif k == L["date"]:
-            d["created"] = v.strip()
+            try:
+                d["departure"] = parse_date(v)
+            except argparse.ArgumentTypeError:
+                warn(f"the card's '{L['date']}' line is not a YYYY-MM-DD date ({v.strip()!r}); departure set to today. Fix it with set --date.")
         elif k == L["stamped"]:
             stamped = [CIRCLED.index(c) + 1 for c in v.split("｜")[0] if c in CIRCLED]
         elif k == L["luggage"]:
@@ -742,8 +767,8 @@ def cmd_album(args):
     L = LABELS[lang]
     if d["seeds"] and not all(v.get("opened") for v in d["seeds"].values()):
         die("the seeds are still sealed. Open them with them first (unseal), then the album.")
-    start, end = d["created"][:10], d["updated"][:10]
-    date = start if start == end else f"{start} — {end}"
+    start, end = departure(d), d["updated"][:10]
+    date = start if end <= start else f"{start} — {end}"
     out = [L["a_head"], f"{L['a_travellers']}{d['guest']} ＆ {d['ai']}", f"{L['a_date']}{date or L['a_polar']}"]
     for n in range(1, 10):
         st = d["stops"].get(str(n)) or {}
@@ -791,6 +816,7 @@ def main():
     p.add_argument("--guest", required=True, help="your person's name")
     p.add_argument("--ai", required=True, help="your own name")
     p.add_argument("--lang", choices=["zh", "en"], default="zh", help="language of the cards (default: zh)")
+    p.add_argument("--date", type=parse_date, metavar="YYYY-MM-DD", help="departure date (default: today)")
     p.add_argument("--force", action="store_true", help="replace an existing save")
     p.set_defaults(func=cmd_start)
 
@@ -807,6 +833,7 @@ def main():
     p.add_argument("--guest", help="correct your person's name")
     p.add_argument("--ai", help="correct your own name")
     p.add_argument("--lang", choices=["zh", "en"], help="language of the cards")
+    p.add_argument("--date", type=parse_date, metavar="YYYY-MM-DD", help="correct the departure date")
     p.add_argument("--luggage", help="the thing you packed at stop 1 (kept backwards until --luggage-out)")
     p.add_argument("--luggage-out", action="store_true", help="you have taken it out and said why")
     p.add_argument("--promise", help="the small promise from stop 2")

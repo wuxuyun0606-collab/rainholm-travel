@@ -43,7 +43,9 @@ VOUCHER = "stop01_voucher_main_two_passports.jpg"
 # The two NAME lines on the voucher: start point (x, y of the line) and slope. Measured from the image.
 VOUCHER_LINES = [(300, 1228), (300, 1298)]
 VOUCHER_SLOPE = -40 / 560          # the card is tilted; the lines rise to the right
-VOUCHER_MAX_W = 540
+VOUCHER_LINE_LEN = 595             # length of each printed NAME line
+VOUCHER_FILL = 0.58                # a name may cover up to this share of the line; longer names shrink
+VOUCHER_ROOM = 62                  # clear paper above each line (the lines are ~70 px apart): ink stays below this
 VOUCHER_INK = (28, 38, 78, 235)
 
 PASSES = [
@@ -80,11 +82,23 @@ def fit_font(text, max_w, start, minimum=18):
     return ImageFont.truetype(str(FONT), minimum)
 
 
+def voucher_font(name):
+    """Largest size that covers at most VOUCHER_FILL of the line and fits in the room above it.
+    Returns the font and how far the baseline sits above the line (enough to keep descenders off it)."""
+    for size in range(110, 17, -1):
+        font = ImageFont.truetype(str(FONT), size)
+        left, top, right, bottom = font.getbbox(name, anchor="ls")
+        lift = max(7, bottom + 4)
+        if right - left <= VOUCHER_LINE_LEN * VOUCHER_FILL and lift - top <= VOUCHER_ROOM:
+            return font, lift
+    return font, lift
+
+
 def sign_voucher(src, dst, names):
     base = Image.open(src).convert("RGBA")
     angle = math.degrees(math.atan(-VOUCHER_SLOPE))  # counter-clockwise, in degrees
     for (x0, y0), name in zip(VOUCHER_LINES, names):
-        font = fit_font(name, VOUCHER_MAX_W, 46)
+        font, lift = voucher_font(name)
         # Square canvas with the left end of the text baseline at its centre, so rotating
         # around the centre keeps that point fixed.
         side = 2 * (int(font.getlength(name)) + 80)
@@ -92,9 +106,9 @@ def sign_voucher(src, dst, names):
         layer = Image.new("RGBA", (side, side), (0, 0, 0, 0))
         ImageDraw.Draw(layer).text((c, c), name, font=font, fill=VOUCHER_INK, anchor="ls")
         rot = layer.rotate(angle, resample=Image.BICUBIC)
-        # baseline sits 7 px above the printed line, starting 24 px in from the line's start
+        # baseline sits `lift` px above the printed line, starting 24 px in from the line's start
         tx = x0 + 24
-        ty = y0 + VOUCHER_SLOPE * 24 - 7
+        ty = y0 + VOUCHER_SLOPE * 24 - lift
         base.alpha_composite(rot, (int(tx - c), int(ty - c)))
     base.convert("RGB").save(dst, quality=92)
 
