@@ -4,6 +4,18 @@
 
 能跑代码的 AI（比如 Claude Code、带代码工具的 ChatGPT）可以用 `tools/write_names.py` 把你们俩的名字签到旅行券、机票和账单上，也能在特罗姆瑟和朗伊尔城替你们写明信片。
 
+## 我用的窗口该拿哪一本
+
+| 你在哪儿跟 AI 聊 | 拿哪一本 | 怎么给 |
+|---|---|---|
+| 官方 App 或网页（能上传文件） | 图文版；图片和链接都出不来就换纯文字版 | 上传文件，或整篇贴进聊天 |
+| TG、微信这类机器人，或自己搭的聊天页 | 拿不准就用纯文字版 | 整篇贴进聊天 |
+| 酒馆、小手机这类角色卡前端 | 纯文字版 | 放进世界书，设成常驻 |
+| 自己调 API | 纯文字版最稳；页面能显示图片链接再用图文版 | 放进系统提示词 |
+| 能跑代码的 AI | 图文版 | 把整个文件夹交给它 |
+
+**AI 走到一半忘了路线怎么办。** 聊得久了，最早贴进去的本子会被后面的对话挤出 AI 的视野，它就开始自己编。把本子再给它一次就好：用酒馆或小手机的，放进世界书并设成常驻（有玩家就是这样救回来的）；其他窗口重新上传或再贴一遍，然后告诉它"我们走到第几站了"。纯文字版大约三万五千字符，常驻会一直占着位置，上下文小的模型要留意。
+
 # Rainholm Happiness Travel · The End of the World Line
 
 A honeymoon for two, played with your own AI. Your AI is handed a voucher for two and takes you north, nine stops from a suite above the clouds to the Svalbard Global Seed Vault, with the northern lights, Tromsø, a cabin by the fjord, dinner, Longyearbyen and a room on the island on the way. You only have one job: be happy.
@@ -13,6 +25,10 @@ A honeymoon for two, played with your own AI. Your AI is handed a voucher for tw
 1. For chats that cannot display images, use the [text edition](GUIDEBOOK_CHAT.md). For the illustrated trip, use the [illustrated edition](GUIDEBOOK.md). Upload the guide you choose or paste its full text into the chat. With the illustrated edition, if a picture does not show in your chat, your AI sends its link instead: tap it to open the original. Don't let the AI substitute pictures it found on the web.
 2. Say: "Take me on our honeymoon." (Or in your own language: 带我去度蜜月.)
 3. Don't read the guidebook yourself. It is written for the AI and it spoils the trip.
+
+**Which edition for which chat.** Official apps that take file uploads: the illustrated edition, or the text edition if neither pictures nor links come through. Bots and home-made chat pages: the text edition when in doubt. Character-card front ends such as SillyTavern: the text edition, placed in the world book (lorebook) as an always-on entry. Direct API use: put the text edition in the system prompt. An AI that can run code: hand it the whole folder.
+
+**If your AI loses the route halfway.** In a long chat the guide you pasted at the start can slide out of the AI's view, and it starts improvising. Give it the guide again: as an always-on world book entry on character-card front ends (a player rescued a trip this way), or by uploading or pasting it once more elsewhere, then tell it which stop you had reached. The text edition is about 35,000 characters; an always-on entry keeps taking that space, so watch it on small-context models.
 
 The guidebook tells your AI how to run the trip: things you can choose to do at each stop, true stories about the places, when to hand you which picture, a sealed sentence each that you open at the end of the world, a passport stamp per stop, a bill per stop that the AI pays and signs, and an album at the end. If the trip runs over several chats, you don't have to keep track of anything: your AI keeps its own place at the end of every stop and picks up from there next time. (An AI with no memory at all between chats may hand you a luggage tag to keep with your passport; that is all you ever carry.)
 
